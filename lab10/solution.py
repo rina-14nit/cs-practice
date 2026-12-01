@@ -3,12 +3,12 @@ def make_table(rows: int, columns: int) -> list[list[int]]:
     return np.arange(rows * columns).reshape(rows, columns).tolist()
 
 def rectangle(matrix: list[list[float]], row_start: int, row_stop: int, column_start: int, column_stop: int) -> list[list[float]]:
-    matr = np.arange(matrix)
+    matr = np.array(matrix)
     return matr[row_start:row_stop, column_start:column_stop].tolist()
 
 def replace_rectangle(matrix: list[list[float]], row_start: int, row_stop: int, column_start: int, column_stop: int, value: float) -> list[list[float]]:
     matr = np.array(matrix).copy()
-    matr[row_start:row_stop, column_start, column_stop] = value
+    matr[row_start:row_stop, column_start:column_stop] = value
     return matr.tolist()
 
 def matrix_vector_product(matrix: list[list[float]], vector: list[float]) -> list[float]:
@@ -27,7 +27,7 @@ def solve_system(matrix: list[list[float]], vector: list[float]) -> list[float]:
 
 def tensor_channel_mean(tensor: list) -> list:
     arr = np.array(tensor)
-    return np.mean(arr, axis = -1).tolist()
+    return np.mean(axis = -1).tolist()
 
 def point_distance(first: list[float], second: list[float]) -> float:
     return round(float(np.linalg.norm(np.array(first) - np.array(second))), 6)
